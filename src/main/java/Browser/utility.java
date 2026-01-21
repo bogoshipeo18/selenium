@@ -1,0 +1,36 @@
+package Browser;
+
+import java.io.File;
+import java.io.FileReader;
+import java.util.Properties;
+
+public class utility {
+
+	public static String properties(String data) throws Exception{
+		
+		String propertiesData = null;
+		
+		try {
+			String filepath = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "Configure.properties";
+		
+			FileReader reader = new FileReader(filepath);
+			Properties p = new Properties();
+			p.load(reader);
+			propertiesData = p.getProperty(data);
+		
+		}
+		catch(Exception e) {
+			
+			System.out.println("Properties : " + e);
+		}
+		
+		return propertiesData;
+		
+	}
+	
+	/*public static void main(String[] args) throws Exception{
+		System.out.println(utility.properties("url"));
+	}*/
+	 
+	
+}
